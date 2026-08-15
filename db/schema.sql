@@ -66,7 +66,8 @@ CREATE TABLE `accounts` (
   `connection_type` varchar(255) DEFAULT NULL,
   `last_updated` datetime NOT NULL,
   PRIMARY KEY (`account_id`),
-  KEY `owner_user_id` (`owner_user_id`)
+  KEY `owner_user_id` (`owner_user_id`),
+  CONSTRAINT `accounts_ibfk_1` FOREIGN KEY (`bank_credential_id`) REFERENCES `bank_credentials` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -86,6 +87,7 @@ CREATE TABLE `bank_credentials` (
   `is_disabled` tinyint(4) NOT NULL DEFAULT 0,
   PRIMARY KEY (`bank_credential_id`),
   KEY `bank_id` (`bank_id`),
+  KEY `id` (`id`),
   CONSTRAINT `bank_credentials_ibfk_1` FOREIGN KEY (`bank_id`) REFERENCES `banks` (`bank_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -212,4 +214,4 @@ CREATE TABLE `subcategories` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-05-26 21:48:56
+-- Dump completed on 2026-08-15 13:50:14
