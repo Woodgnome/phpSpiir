@@ -11,6 +11,15 @@ $dotenv->load();
 $DB = new DB($_ENV["DB_HOST"], $_ENV["DB_USER"], $_ENV["DB_PASS"], $_ENV["DB_NAME"], true);
 
 /**
+ * mb_strcasecmp()
+ */
+function mb_strcasecmp($a, $b){
+  $a = mb_strtolower($a);
+  $b = mb_strtolower($b);
+  return strcasecmp($a, $b);
+}
+
+/**
  * timestring()
  */
 function timestring($time){
