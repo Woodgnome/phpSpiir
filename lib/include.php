@@ -11,6 +11,71 @@ $dotenv->load();
 $DB = new DB($_ENV["DB_HOST"], $_ENV["DB_USER"], $_ENV["DB_PASS"], $_ENV["DB_NAME"], true);
 
 /**
+ * get_cli_args()
+ */
+function get_cli_args($options = []){
+  // Parse raw args
+  $raw_args = [];
+  foreach ($GLOBALS["argv"] as $index => $arg){
+    $short_option = preg_match("/^-[a-z]$/i", $arg) ? str_replace("-", "", $arg) : null;
+    $long_option = preg_match("/^--[a-z0-9-]+$/i", $arg) ? preg_replace("/^--/", "", $arg) : null;
+    $option = $short_option ?? $long_option;
+    if ($option !== null){
+      $option = preg_replace("/^-+/", "", $arg);
+      $value = count($GLOBALS["argv"]) > ($index + 1) && !preg_match("/^-/", $GLOBALS["argv"][$index + 1])
+                ? $GLOBALS["argv"][$index + 1]
+                : true; // True if last argument or if next argument is a new option
+      if (!isset($raw_args[$option])){
+        $raw_args[$option] = $value;
+      }
+      else if (is_array($raw_args[$option])){
+        $raw_args[$option][] = $value;
+      }
+      else if ($raw_args[$option] !== null){
+        $raw_args[$option] = [ $raw_args[$option], $value ];
+      }
+      else {
+        $raw_args[$option] = $value;
+      }
+    }
+  }
+
+  // Extract from raw args
+  $args = [];
+  foreach ($options as $long_option => $short_option){
+    $values = [];
+
+    // Combine long/short options
+    if (isset($raw_args[$short_option])){
+      if (is_array($raw_args[$short_option])){
+        $values = array_merge($values, $raw_args[$short_option]);
+      }
+      else {
+        $values[] = $raw_args[$short_option];
+      }
+    }
+    if (isset($raw_args[$long_option])){
+      if (is_array($raw_args[$long_option])){
+        $values = array_merge($values, $raw_args[$long_option]);
+      }
+      else {
+        $values[] = $raw_args[$long_option];
+      }
+    }
+
+    // Flatten single values
+    if (count($values) == 1){
+      $values = $values[0];
+    }
+
+    // Enter into args
+    $args[$long_option] = empty($values) ? null : $values;
+  }
+
+  return $args;
+}
+
+/**
  * mb_strcasecmp()
  */
 function mb_strcasecmp($a, $b){
