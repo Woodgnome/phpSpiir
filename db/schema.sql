@@ -185,7 +185,7 @@ CREATE TABLE `posts` (
   KEY `posts_ibfk_3` (`account_period_id`),
   CONSTRAINT `posts_ibfk_2` FOREIGN KEY (`subcategory_id`) REFERENCES `subcategories` (`subcategory_id`),
   CONSTRAINT `posts_ibfk_3` FOREIGN KEY (`account_period_id`) REFERENCES `account_periods` (`account_period_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=639164141086287624 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
