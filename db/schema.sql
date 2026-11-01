@@ -171,19 +171,21 @@ CREATE TABLE `posts` (
   `balance` int(11) DEFAULT NULL,
   `currency` varchar(255) NOT NULL,
   `currency_original` varchar(255) NOT NULL,
+  `bank_reference` varchar(200) DEFAULT NULL,
   `counter_entry_id` bigint(20) DEFAULT NULL,
   `comment` varchar(255) DEFAULT NULL,
   `tags` varchar(255) DEFAULT NULL,
   `is_extraordinary` tinyint(4) NOT NULL DEFAULT 0,
   `split_group_id` bigint(20) DEFAULT NULL,
   PRIMARY KEY (`post_id`),
+  UNIQUE KEY `bank_reference` (`bank_reference`),
   KEY `subcategory_id` (`subcategory_id`),
   KEY `counter_entry_id` (`counter_entry_id`),
   KEY `split_group_id` (`split_group_id`),
   KEY `posts_ibfk_3` (`account_period_id`),
   CONSTRAINT `posts_ibfk_2` FOREIGN KEY (`subcategory_id`) REFERENCES `subcategories` (`subcategory_id`),
   CONSTRAINT `posts_ibfk_3` FOREIGN KEY (`account_period_id`) REFERENCES `account_periods` (`account_period_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=639164141086287624 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
