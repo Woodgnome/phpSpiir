@@ -10,6 +10,10 @@ $dotenv->load();
 
 $DB = new DB($_ENV["DB_HOST"], $_ENV["DB_USER"], $_ENV["DB_PASS"], $_ENV["DB_NAME"], true);
 
+// Set time zone to UTC to have some semblance of determinism across time zones. This will
+// not handle time correctly, but possibly avoid some of the worst confusion
+date_default_timezone_set("UTC");
+
 /**
  * get_cli_args()
  */
