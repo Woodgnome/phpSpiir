@@ -178,7 +178,7 @@ CREATE TABLE `posts` (
   `is_extraordinary` tinyint(4) NOT NULL DEFAULT 0,
   `split_group_id` bigint(20) DEFAULT NULL,
   PRIMARY KEY (`post_id`),
-  UNIQUE KEY `bank_reference` (`bank_reference`),
+  KEY `bank_reference` (`bank_reference`),
   KEY `subcategory_id` (`subcategory_id`),
   KEY `counter_entry_id` (`counter_entry_id`),
   KEY `split_group_id` (`split_group_id`),
