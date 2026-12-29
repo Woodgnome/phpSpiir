@@ -575,17 +575,6 @@ function create_new_post($account_period_id, $date, $amount, $fields){
   $fields["date"] = $date;
   $fields["currency"] = "DKK";
   $fields["currency_original"] = "DKK";
-  if (array_key_exists("subcategory_id", $fields)){
-    if ($fields["subcategory_id"] === null){
-      $fields["category_id"] = NULL;
-    }
-    else {
-      $category_id = $DB->cellQuery("SELECT category_id FROM subcategories WHERE subcategory_id = " . intval($fields["subcategory_id"]));
-      if (!empty($category_id)){
-        $fields["category_id"] = $category_id;
-      }
-    }
-  }
   $values = sanitize_post_values($fields);
   $columns = array_map(function($key) use ($DB){
     return "`" . $DB->escape($key) . "`";
@@ -605,17 +594,6 @@ function create_new_post($account_period_id, $date, $amount, $fields){
 function update_post($post_id, $fields){
   $DB = $GLOBALS["DB"];
 
-  if (array_key_exists("subcategory_id", $fields)){
-    if ($fields["subcategory_id"] === null){
-      $fields["category_id"] = NULL;
-    }
-    else {
-      $category_id = $DB->cellQuery("SELECT category_id FROM subcategories WHERE subcategory_id = " . intval($fields["subcategory_id"]));
-      if (!empty($category_id)){
-        $fields["category_id"] = $category_id;
-      }
-    }
-  }
   $values = sanitize_post_values($fields);
   $updates = array_map(function($column, $value) use ($DB){
     return "`" . $DB->escape($column) . "` = $value";
