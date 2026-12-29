@@ -615,6 +615,7 @@ function sanitize_post_values($fields){
       case "description_original":
       case "currency":
       case "currency_original":
+      case "bank_reference":
         $values[] = "'" . $DB->escape($value) . "'";
         break;
       
