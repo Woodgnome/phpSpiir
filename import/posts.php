@@ -18,6 +18,7 @@ $keys = [
   "subcategory_id" => "CategoryId",
   "amount_original" => "OriginalAmount",
   "currency_original" => "OriginalCurrency",
+  "bank_reference" => null,
 ];
 $sub_tables = [];
 
