@@ -203,11 +203,11 @@ function get_posts_summary($start, $end, $config = []){
     LEFT JOIN subcategories sc ON p.subcategory_id = sc.subcategory_id
     LEFT JOIN categories c ON sc.category_id = c.category_id
     WHERE ((date_custom IS NOT NULL
-            AND date_custom >= FROM_UNIXTIME($start)
-            AND date_custom <= FROM_UNIXTIME($end))
+            AND date_custom >= '" . date("Y-m-d", $start) . "'
+            AND date_custom <= '" . date("Y-m-d", $end) . "')
           OR (date_custom IS NULL
-            AND date >= FROM_UNIXTIME($start)
-            AND date <= FROM_UNIXTIME($end)))
+            AND date >= '" . date("Y-m-d", $start) . "'
+            AND date <= '" . date("Y-m-d", $end) . "'))
       AND ((
           1
           " . ($config["summary_type"] == "Income" ? "AND amount > 0" : "") . " # Count only positive amounts as income
@@ -604,11 +604,11 @@ function sanitize_post_values($fields){
         break;
       
       case "date":
-        $values[] = "FROM_UNIXTIME(" . (is_numeric($value) ? $value : strtotime($value)) . ")";
+        $values[] = "'" . (is_numeric($value) ? date("Y-m-d", $value) : date("Y-m-d", strtotime($value))) . "'";
         break;
       
       case "date_custom":
-        $values[] = !empty($value) ? "FROM_UNIXTIME(" . (is_numeric($value) ? $value : strtotime($value)) . ")" : "NULL";
+        $values[] = !empty($value) ? ("'" . (is_numeric($value) ? date("Y-m-d", $value) : date("Y-m-d", strtotime($value))) . "'") : "NULL";
         break;
       
       case "description":

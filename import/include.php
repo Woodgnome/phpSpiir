@@ -134,8 +134,11 @@ function get_value($table_column, $item, $floats, $keys){
     case "varchar(255)":
       return "'" . $DB->escape($value) . "'";
     
+    case "date":
+      return "'" . date("Y-m-d", strtotime($value)) . "'";
+
     case "datetime":
-      return "FROM_UNIXTIME(" . strtotime($value) . ")";
+      return "'" . date("Y-m-d H:i:s", strtotime($value)) . "'";
     
     default:
       echo "Unknown field " . $table_column["Type"] . "\n";

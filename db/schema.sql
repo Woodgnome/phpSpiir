@@ -161,8 +161,8 @@ DROP TABLE IF EXISTS `posts`;
 CREATE TABLE `posts` (
   `post_id` bigint(20) NOT NULL AUTO_INCREMENT,
   `account_period_id` bigint(20) NOT NULL,
-  `date` datetime NOT NULL,
-  `date_custom` datetime DEFAULT NULL,
+  `date` date NOT NULL,
+  `date_custom` date DEFAULT NULL,
   `description` varchar(255) NOT NULL,
   `description_original` varchar(255) NOT NULL,
   `subcategory_id` int(11) DEFAULT NULL,
