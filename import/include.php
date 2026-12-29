@@ -151,3 +151,11 @@ function snake_to_pascal_case($key){
   $key = preg_replace_callback("/_(.)/u", function($matches){ return mb_strtoupper($matches[1]); }, $key);
   return ucfirst($key);
 }
+
+function readchar(){
+  shell_exec("stty -icanon"); // Disable waiting for new line/Enter
+  $char = fread(STDIN, 1); // Read exactly 1 char from standard input
+  shell_exec("stty icanon"); // Restore canonical mode
+
+  return $char;
+}
