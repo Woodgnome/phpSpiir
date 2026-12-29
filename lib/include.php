@@ -645,6 +645,7 @@ function sanitize_post_values($fields){
 function create_new_post($account_period_id, $date, $amount, $fields){
   $DB = $GLOBALS["DB"];
 
+  $fields["account_period_id"] = $account_period_id;
   $fields["amount"] = $amount;
   $fields["amount_original"] = $amount;
   $fields["date"] = $date;
